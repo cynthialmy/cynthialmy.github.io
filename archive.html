@@ -1,0 +1,16 @@
+---
+layout: office
+route: archive
+title: Writing archive
+permalink: /archive/
+paper: "#ffe496"
+share-description: All articles by Cynthia Mengyuan Li, newest first.
+---
+<article id="more">
+  <h1>Writing archive</h1>
+  {% for post in site.posts %}
+  <a class="row" href="{{ post.url | relative_url }}">
+    <span>{{ post.title | strip_html | escape }}<small>{{ post.date | date: "%B %-d, %Y" }}</small></span>
+  </a>
+  {% endfor %}
+</article>

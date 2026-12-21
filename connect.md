@@ -1,12 +1,10 @@
 ---
 layout: page
 title: Let's Connect
-subtitle: Contact is now part of About
+subtitle: How to get in touch
 ---
 
-The `Connect` page is now merged into `About` to keep the site more focused.
-
-Use the main contact section here: [About → Get in Touch]({{ '/about#get-in-touch' | relative_url }}).
+[Get in touch]({{ '/contact/' | relative_url }})
 
 ---
 

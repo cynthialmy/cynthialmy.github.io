@@ -1,5 +1,6 @@
 ---
 layout: about
+permalink: /background/
 title: About
 subtitle: Background, references, and how to reach me.
 ---

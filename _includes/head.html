@@ -76,7 +76,7 @@
   {% endfor %}
   {% endif %}
 
-  {% if site.site-css %}
+  {% if site.site-css and page.layout != 'office' %}
   {% for css in site.site-css %}
   <link rel="stylesheet" href="{{ css | relative_url }}?v=20260914m">
   {% endfor %}

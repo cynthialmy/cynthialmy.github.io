@@ -20,9 +20,10 @@ author: Cynthia Mengyuan Li
 ###############################################
 
 navbar-links:
-    Writings: "/"
-    Builds: "projects"
-    About: "about"
+    Writing: "/writing/"
+    Projects: "/projects/"
+    About: "/about/"
+    Contact: "/contact/"
     # GitHub: "https://github.com/cynthialmy"
     # Connect: "connect"
     # Links:

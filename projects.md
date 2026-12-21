@@ -1,5 +1,6 @@
 ---
 layout: page
+permalink: /builds/
 title: Builds
 subtitle: Small tools, demos, and data visualizations you can open.
 full-width: true
