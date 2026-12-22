@@ -15,20 +15,20 @@ share-description: "The long way back to Atlanta. My work in product and coachin
 <div class="load">
 <img class="pencils" draggable="false" alt="" src="/assets/office/pencils.webp"><canvas width="840" height="680" aria-hidden="true"></canvas>
 </div><figcaption>Carry-on only.<br>Apparently.</figcaption></figure>
-<a href="/background/">More about me ↗</a>
+<div class="jumps"><a href="#who-i-am">What I do ↓</a> · <a href="/contact/">Contact →</a></div>
 </div>
 <div id="trail"><canvas aria-hidden="true"></canvas>
 <div><h2>Guiyang</h2>
 <p>I lived here until I was 18.</p>
 </div>
 <div><h2>Hong Kong</h2>
-<p>I went to university in Hong Kong.</p>
+<p>I studied structural engineering and computer science at HKUST.</p>
 </div>
 <div><h2>Tokyo &amp; Sydney</h2>
-<p>While at university, I spent one semester on exchange in Tokyo and one in Sydney.</p>
+<p>While at university, I spent one semester on exchange at Waseda University in Tokyo and one at UNSW in Sydney.</p>
 </div>
 <div><h2>Atlanta</h2>
-<p>I went to Georgia Tech in the U.S. and spent a few years in Atlanta.</p>
+<p>I spent a few years in Atlanta, earning two master’s degrees at Georgia Tech in the U.S.</p>
 </div>
 <div><h2>Gothenburg</h2>
 <p>I lived in Gothenburg, Sweden, for three years.</p>
@@ -38,3 +38,13 @@ share-description: "The long way back to Atlanta. My work in product and coachin
 </div>
 </div>
 </div>
+
+<article class="collection">
+  <div class="copy" id="who-i-am">
+    {% capture work %}{% include work.md %}{% endcapture %}
+    {{ work | markdownify }}
+    {% capture education %}{% include education.md %}{% endcapture %}
+    {{ education | markdownify }}
+    <a href="/contact/">Get in touch →</a>
+  </div>
+</article>

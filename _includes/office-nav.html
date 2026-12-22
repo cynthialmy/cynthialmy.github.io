@@ -5,7 +5,7 @@
     <nav aria-label="Main">
       {% assign routes = 'writing,projects,about,contact' | split: ',' %}
       {% for route in routes %}
-        <a href="/{{ route }}/"{% if active_route == route %} aria-current="page"{% endif %}>{{ route | capitalize }}{% if route == 'contact' %} ↗{% endif %}</a>
+        <a href="/{{ route }}/"{% if active_route == route %} aria-current="page"{% endif %}>{{ route | capitalize }}</a>
       {% endfor %}
     </nav>
   </header>

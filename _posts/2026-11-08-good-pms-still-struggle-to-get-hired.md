@@ -7,7 +7,7 @@ project_type: coaching
 comments: true
 ---
 
-In my [last post]({{ '/2026-10-18-pm-skills-mastery-map' | relative_url }}) I described the map I use with PMs to decide what to get better at next. A natural follow-up question is whether getting better on that map also makes it easier to find a good job.
+In my [last post]({{ '/2026-10-18-pm-skills-mastery-map/' | relative_url }}) I described the map I use with PMs to decide what to get better at next. A natural follow-up question is whether getting better on that map also makes it easier to find a good job.
 
 The honest answer is that it only partly does. Being strong across the map makes you a good PM, but interviewing is a separate skill, and a job search involves several things the map doesn't cover at all. Plenty of excellent PMs interview poorly, and some average PMs interview very well. If you have been doing good work and your search still feels unfair, this gap is usually the reason.
 
@@ -214,4 +214,4 @@ If you are in the middle of a search and want help working out which part is stu
 - Lewis C. Lin, *Decode and Conquer: Answers to Product Management Interviews*. Useful for practice questions, and best used alongside real mock interviews.
 - Ravi Mehta, [What's Your Shape?](https://www.ravi-mehta.com/product-manager-roles/)
 - Haseeb Qureshi, [Ten Rules for Negotiating a Job Offer](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/).
-- My previous post, [A Mastery Map for Product Managers]({{ '/2026-10-18-pm-skills-mastery-map' | relative_url }}).
+- My previous post, [A Mastery Map for Product Managers]({{ '/2026-10-18-pm-skills-mastery-map/' | relative_url }}).

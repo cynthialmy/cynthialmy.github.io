@@ -1,0 +1,61 @@
+{
+  "/2026-11-08-good-pms-still-struggle-to-get-hired/": {
+    "topic": "Coaching",
+    "summary": "Trace where your job search stalls before you invest in another course. Sometimes the right team simply hasn’t seen your work."
+  },
+  "/2026-10-18-pm-skills-mastery-map/": {
+    "topic": "Coaching",
+    "summary": "Use breadth, depth and scope to distinguish getting better at a skill from applying it across a larger team."
+  },
+  "/2026-01-27-policy-aware-factuality-assessment/": {
+    "topic": "AI",
+    "summary": "Follow a health claim through evidence checks and policy rules to see why even a confident verdict can need human review."
+  },
+  "/2026-09-29-bip-build-in-public-cli/": {
+    "topic": "Product",
+    "summary": "How a fix introduced a second bug, and what I chose to measure when developers started using the CLI."
+  },
+  "/2026-03-21-ai-agent-from-api-call-to-system/": {
+    "topic": "AI",
+    "summary": "Give an agent one job, then trace its failures before adding more tools or a longer workflow."
+  },
+  "/2026-02-06-rag-insights-limitations/": {
+    "topic": "AI",
+    "summary": "When product requirements span several documents, one search result rarely suffices. See how filtering by category can cut the noise."
+  },
+  "/2025-02-02-procurement-ai/": {
+    "topic": "AI",
+    "summary": "I shadowed buyers and measured time lost to search. Here’s how I used that evidence to decide which AI features to cut."
+  },
+  "/2025-01-15-airwallex/": {
+    "topic": "Product",
+    "summary": "Compare the cost of a failed transfer with the cost of blocking a valid one when setting payment checks for different routes."
+  },
+  "/2025-04-24-sap-edifact-integration/": {
+    "topic": "Product"
+  },
+  "/2025-01-24-snapsell/": {
+    "topic": "AI Product"
+  },
+  "/2026-02-27-self-evolving-ai-assistant/": {
+    "topic": "AI"
+  },
+  "/2024-02-01-zoner-prd/": {
+    "topic": "Product"
+  },
+  "/2024-06-11-contract-manager/": {
+    "topic": "Product"
+  },
+  "/2025-01-17-ai-solution/": {
+    "topic": "AI"
+  },
+  "/2025-02-13-semantic-layer-bi/": {
+    "topic": "Product"
+  },
+  "/2024-01-03-new-parents/": {
+    "topic": "AI Product"
+  },
+  "/2024-01-05-akatask/": {
+    "topic": "AI Product"
+  }
+}

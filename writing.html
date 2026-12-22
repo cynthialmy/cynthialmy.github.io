@@ -15,21 +15,26 @@ share-description: "Essays on AI products, product decisions and coaching produc
 <img class="frog" draggable="false" alt="" src="/assets/office/frog.webp"><i></i><b></b><em></em><u></u><small></small></button>
 </section>
 <article id="selected">
-<div class="filters">
+<div id="more">
+<div class="filters" role="group" aria-label="Filter writing">
 <button class="pill" aria-pressed="true">All</button>
+<button class="pill" aria-pressed="false">Featured</button>
 <button class="pill" aria-pressed="false">AI</button>
 <button class="pill" aria-pressed="false">Product</button>
 <button class="pill" aria-pressed="false">Coaching</button>
 </div>
-<div>
-<a class="row" href="/2026-11-08-good-pms-still-struggle-to-get-hired/" data-category="Coaching"><span>Why Good PMs Still Struggle to Get Hired<small>Trace where your job search stalls before you invest in another course. Sometimes the right team simply hasn’t seen your work.</small></span></a>
-<a class="row" href="/2026-10-18-pm-skills-mastery-map/" data-category="Coaching"><span>A Mastery Map for Product Managers<small>Use breadth, depth and scope to distinguish getting better at a skill from applying it across a larger team.</small></span></a>
-<a class="row" href="/2026-01-27-policy-aware-factuality-assessment/" data-category="AI"><span>Escalation by Design: Multi Agent Fact Checking with Policy Constraints<small>Follow a health claim through evidence checks and policy rules to see why even a confident verdict can need human review.</small></span></a>
-<a class="row" href="/2026-09-29-bip-build-in-public-cli/" data-category="Product"><span>Git Commits to Social Posts: Shipping a Developer CLI Against Real Usage<small>How a fix introduced a second bug, and what I chose to measure when developers started using the CLI.</small></span></a>
-<a class="row" href="/2026-03-21-ai-agent-from-api-call-to-system/" data-category="AI"><span>From One API Call to a Production Agent<small>Give an agent one job, then trace its failures before adding more tools or a longer workflow.</small></span></a>
-<a class="row" href="/2026-02-06-rag-insights-limitations/" data-category="AI"><span>RAG in Practice: Where It Works, Where It Fails, and What to Use Instead<small>When product requirements span several documents, one search result rarely suffices. See how filtering by category can cut the noise.</small></span></a>
-<a class="row" href="/2025-02-02-procurement-ai/" data-category="AI"><span>Discovery Frameworks and ROI Modeling for Procurement AI<small>I shadowed buyers and measured time lost to search. Here’s how I used that evidence to decide which AI features to cut.</small></span></a>
-<a class="row" href="/2025-01-15-airwallex/" data-category="Product"><span>Moving Failure Upstream for SWIFT Validation at Airwallex<small>Compare the cost of a failed transfer with the cost of blocking a valid one when setting payment checks for different routes.</small></span></a>
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<div class="year" id="{{ year.name }}">
+  <h2>{{ year.name }}</h2>
+  {% for post in year.items %}
+  {% assign info = site.data.essays[post.url] %}
+  <a class="row" href="{{ post.url | relative_url }}" data-category="{{ info.topic | default: 'Product' }}"{% if info.summary %} data-featured{% endif %}>
+    <span><small>{{ post.date | date: "%b %-d, %Y" }}{% if info.summary %} · Featured{% endif %}</small>{{ post.title | strip_html | escape }}{% if info.summary %}<small>{{ info.summary }}</small>{% endif %}</span>
+  </a>
+  {% endfor %}
 </div>
-<a class="all" href="/archive/">Full archive →</a>
+{% endfor %}
+<a class="all" href="/tags/">Browse by tag →</a>
+</div>
 </article>

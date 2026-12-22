@@ -1,13 +1,7 @@
 ---
-route: contact
-layout: page
-title: Let's Connect
-subtitle: How to get in touch
+layout: moved
+permalink: /connect/
+destination: /contact/
+title: Contact
+sitemap: false
 ---
-
-[Get in touch]({{ '/contact/' | relative_url }})
-
----
-
-Email: [cynthiamengyuanli@gmail.com](mailto:cynthiamengyuanli@gmail.com)  
-LinkedIn: [mengyuan-li-cynthia](https://www.linkedin.com/in/mengyuan-li-cynthia/)

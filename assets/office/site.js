@@ -5,21 +5,36 @@ const key = document.body.dataset.route;
 // Preserve bookmarks to sections of the original long pages.
 function legacyAnchor() {
   const fragment = location.hash;
-  if (key === "home" && fragment === "#more") location.replace("/archive/");
-  if (key === "about" && fragment) location.replace("/background/" + fragment);
-  if (key === "projects" && fragment) location.replace("/builds/" + fragment);
+  if (key === "home" && fragment === "#more") location.replace("/writing/#more");
+  if (key === "about" && ["#contact", "#get-in-touch"].includes(fragment))
+    location.replace("/contact/" + fragment);
+  const target = document.getElementById(fragment.slice(1));
+  if (target?.matches("details")) {
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 legacyAnchor();
 addEventListener("hashchange", legacyAnchor);
 
-document.querySelectorAll(".filters button").forEach((button) => {
+// A second visit to the same fragment does not fire hashchange.
+document.querySelectorAll("#projects .jumps a").forEach((link) => {
+  link.addEventListener("click", () => {
+    document.getElementById(link.hash.slice(1)).open = true;
+  });
+});
+
+const filters = document.querySelectorAll(".filters button");
+filters.forEach((button) => {
   button.onclick = () => {
+    filters.forEach((item) => item.setAttribute("aria-pressed", item === button));
     const category = button.textContent;
-    document
-      .querySelectorAll(".filters button")
-      .forEach((item) => item.setAttribute("aria-pressed", item === button));
     document.querySelectorAll("[data-category]").forEach((row) => {
-      row.hidden = category !== "All" && category !== row.dataset.category;
+      row.hidden = category === "Featured" ? !row.hasAttribute("data-featured")
+        : category !== "All" && !row.dataset.category.split(" ").includes(category);
+    });
+    document.querySelectorAll(".year").forEach((group) => {
+      group.hidden = !group.querySelector(".row:not([hidden])");
     });
   };
 });
@@ -83,7 +98,7 @@ function journey() {
   }
   function paint() {
     seed = 385;
-    let max = document.documentElement.scrollHeight - innerHeight,
+    let max = trail.getBoundingClientRect().bottom + scrollY - innerHeight,
       f = reduce.matches || max < 12 ? 1 : Math.min(1, scrollY / max);
     baggage(
       reduce.matches
