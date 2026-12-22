@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /resources/product-thinking-template.md
+sitemap: false
+---
+{%- capture source -%}{% include_relative product-thinking-template.md %}{%- endcapture -%}
+# Product Thinking Template
+
+{{ source | split: 'heading_id: product-thinking-template' | last | remove_first: '---' | strip }}

@@ -1,4 +1,10 @@
-# Product Thinking Template
+---
+layout: page
+route: writing
+title: Product Thinking Template
+permalink: /resources/product-thinking-template/
+heading_id: product-thinking-template
+---
 
 Use this template to add consistent analytical sections to posts.
 

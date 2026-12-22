@@ -1,4 +1,5 @@
 ---
+route: about
 layout: about
 permalink: /background/
 title: About

@@ -1,4 +1,5 @@
 ---
+route: contact
 layout: page
 title: Let's Connect
 subtitle: How to get in touch

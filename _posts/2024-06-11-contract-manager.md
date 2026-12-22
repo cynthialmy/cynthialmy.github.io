@@ -208,6 +208,6 @@ The result: governance that scales without sacrificing the autonomy that makes f
 ## Explore Further
 
 * GitHub: **Data Contract Manager**
-  [https://github.com/volvo-cars/data-contract-manager](https://github.com/volvo-cars/data-contract-manager)
+  `https://github.com/volvo-cars/data-contract-manager` (public link unavailable)
 
 * Book: *Driving Data Quality with Data Contracts* - Andrew Jones

@@ -1,94 +1,49 @@
 ---
-layout: base
+layout: reader
 ---
-
-{% include header.html type="post" %}
-
-<main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
-  <div class="row">
-    <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
-
-      {% if page.gh-repo %}
-      {% assign gh_split = page.gh-repo | split:'/' %}
-      {% assign gh_user = gh_split[0] %}
-      {% assign gh_repo = gh_split[1] %}
-
-      <div id="header-gh-btns">
-        {% if page.gh-badge.size > 0 %}
-        {% for badge in page.gh-badge %}
-        {% case badge %}
-        {% when 'star'%}
-        <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true"
-          frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-        {% when 'watch'%}
-        <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true"
-          frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-        {% when 'fork'%}
-        <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true"
-          frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-        {% when 'follow'%}
-        <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" frameborder="0"
-          scrolling="0" width="220px" height="20px"></iframe>
-        {% endcase %}
-        {% endfor %}
-        {% endif %}
+<article>
+  <div class="opening">
+    <div class="opening-inner">
+      <div>
+        <a class="return" href="/writing/">← Back to Writing</a>
+        <p class="byline">{% if page.project_type %}{{ site.project_types[page.project_type].label | default: page.project_type }} · {% endif %}{{ page.author | default: site.author | escape }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% endif %}
       </div>
-      {% endif %}
-
-      {% if page.before-content %}
-      <div class="before-content">
-        {% for file in page.before-content %}
-        {% include {{ file }} %}
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      <div class="blog-post site-prose">
-        {{ content }}
-      </div>
-
-      {% if page.tags.size > 0 %}
-      <div class="blog-tags">
-        <span>Tags:</span>
-        {% for tag in page.tags %}
-        <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      {% if page.after-content %}
-      <div class="after-content">
-        {% for file in page.after-content %}
-        {% include {{ file }} %}
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      {% if page.social-share %}
-      {% include social-share.html %}
-      {% endif %}
-
-      <ul class="pagination blog-pager">
-        {% if page.previous.url %}
-        <li class="page-item previous">
-          <a class="page-link" href="{{ page.previous.url | relative_url }}" data-toggle="tooltip" data-placement="top"
-            title="{{page.previous.title | strip_html | xml_escape}}">
-            <i class="fas fa-arrow-left" alt="Previous"></i>
-            <span class="d-none d-sm-inline-block">Previous</span>
-          </a>
-        </li>
-        {% endif %}
-        {% if page.next.url %}
-        <li class="page-item next">
-          <a class="page-link" href="{{ page.next.url | relative_url }}" data-toggle="tooltip" data-placement="top"
-            title="{{page.next.title | strip_html | xml_escape}}">
-            <span class="d-none d-sm-inline-block">Next</span>
-            <i class="fas fa-arrow-right" alt="Next"></i>
-          </a>
-        </li>
-        {% endif %}
-      </ul>
-      {% include comments.html %}
+      <img src="/assets/office/frog.webp" width="520" height="336" alt="">
     </div>
   </div>
-</main>
+  <div class="reading-grid">
+    <aside class="contents" hidden aria-label="In this article">
+      <button type="button" aria-expanded="false" aria-controls="chapters">In this article</button>
+      <div class="rail-title">In this article</div>
+      <div id="chapters"></div>
+    </aside>
+    <div class="reading-column">
+      <div class="blog-post site-prose">{{ content | replace: '<h1 id=', '<h2 id=' | replace: '</h1>', '</h2>' }}</div>
+      <div class="endnotes">
+        {% if page.tags.size > 0 %}
+        <div class="blog-tags">
+          {% for tag in page.tags %}<a href="/tags/#{{ tag | uri_escape }}">{{ tag | escape }}</a>{% endfor %}
+        </div>
+        {% endif %}
+        {% if page.social-share %}{% include social-share.html %}{% endif %}
+        {% include comments.html %}
+        <a class="return" href="/writing/">← Back to Writing</a>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Adjacent articles" class="neighbors">
+    {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>← Previous</small>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next.url %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Next →</small>{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+</article>
+<dialog id="viewer" aria-label="Enlarged illustration">
+  <div class="controls">
+    <button type="button" id="out" aria-label="Zoom out">−</button>
+    <output id="scale"></output>
+    <button type="button" id="in" aria-label="Zoom in">+</button>
+    <button type="button" id="close">Close ×</button>
+  </div>
+  <div class="pan" tabindex="0" aria-label="Scroll or use arrow keys to pan"></div>
+</dialog>

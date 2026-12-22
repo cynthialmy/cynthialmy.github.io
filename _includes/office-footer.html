@@ -1,0 +1,10 @@
+<footer class="office-footer">
+  <span>© {{ site.title }}</span>
+  {% if page.layout == 'post' or page.route == 'archive' %}
+    <a href="/writing/">Back to Writing</a>
+  {% elsif page.route == 'contact' %}
+    <a href="/background/#contact">Other ways to connect</a>
+  {% else %}
+    <a href="/contact/">Contact</a>
+  {% endif %}
+</footer>

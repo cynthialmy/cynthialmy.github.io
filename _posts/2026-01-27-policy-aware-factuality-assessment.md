@@ -176,4 +176,4 @@ Six principles emerged from building this system.
 
 The demo is live at [llm-misinformation.streamlit.app](https://llm-misinformation.streamlit.app/). Paste in any content, watch the agent pipeline process it, and explore how different risk levels and policy interpretations produce different routing decisions.
 
-Source code: [github.com/cynthialmy/llm-misinformation](https://github.com/cynthialmy/llm-misinformation) ([architecture overview](https://github.com/cynthialmy/llm-misinformation), [API usage](https://github.com/cynthialmy/llm-misinformation/blob/main/API_Usage_Explanation.md)). The decision-flow write-up is at [github.com/cynthialmy/llm-decision-flow](https://github.com/cynthialmy/llm-decision-flow).
+Source code: [github.com/cynthialmy/llm-decision-flow](https://github.com/cynthialmy/llm-decision-flow) ([architecture overview](https://github.com/cynthialmy/llm-decision-flow/blob/main/README.md), [API usage](https://github.com/cynthialmy/llm-decision-flow/blob/main/API_Usage_Explanation.md)). The decision-flow write-up is at [github.com/cynthialmy/llm-decision-flow](https://github.com/cynthialmy/llm-decision-flow).

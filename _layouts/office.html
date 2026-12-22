@@ -8,17 +8,9 @@ common-css:
 <body data-site="curious-office-v10" data-route="{{ page.route }}" style="--paper:{{ page.paper }}">
   {% include gtm_body.html %}
   <div class="grain" aria-hidden="true"></div>
-  <header>
-    <a href="/">{{ site.title }}</a>
-    <nav aria-label="Main">
-      {% assign routes = 'writing,projects,about,contact' | split: ',' %}
-      {% for route in routes %}
-        <a href="/{{ route }}/"{% if page.route == route %} aria-current="page"{% endif %}>{{ route | capitalize }}{% if route == 'contact' %} ↗{% endif %}</a>
-      {% endfor %}
-    </nav>
-  </header>
+  {% include office-nav.html %}
   <main>{{ content }}</main>
-  <footer><span>© {{ site.title }}</span><a href="/404.html">Out of office · 404</a></footer>
+  {% include office-footer.html %}
   <script src="/assets/office/site.js" defer></script>
 </body>
 </html>

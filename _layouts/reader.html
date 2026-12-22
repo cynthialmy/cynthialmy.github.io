@@ -1,0 +1,16 @@
+---
+reading: true
+common-css:
+  - /assets/office/reading.css
+---
+<!doctype html>
+<html lang="en">
+{% include head.html %}
+<body data-site="curious-office-v10" data-reader="v1" data-route="{{ page.route | default: 'writing' }}">
+  {% include gtm_body.html %}
+  {% include office-nav.html %}
+  <main>{{ content }}</main>
+  {% include office-footer.html %}
+  <script defer src="/assets/office/reading.js"></script>
+</body>
+</html>

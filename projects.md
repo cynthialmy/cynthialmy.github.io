@@ -1,4 +1,5 @@
 ---
+route: projects
 layout: page
 permalink: /builds/
 title: Builds

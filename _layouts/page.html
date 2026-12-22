@@ -1,35 +1,13 @@
 ---
-layout: base
+layout: reader
 ---
-
-{% include header.html type="page" %}
-
-<main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
-  <div class="row">
-    <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
-      {% include horizon.html variant="slim" %}
-
-      {% if page.before-content %}
-        <div class="before-content">
-          {% for file in page.before-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <div class="site-prose">
-        {{ content }}
-      </div>
-
-      {% if page.after-content %}
-        <div class="after-content">
-          {% for file in page.after-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {% include comments.html %}
-    </div>
+<div class="shelf">
+  <div class="shelf-inner">
+    <h1{% if page.heading_id %} id="{{ page.heading_id }}"{% endif %}>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p>{{ page.subtitle | escape }}</p>{% endif %}
   </div>
-</main>
+</div>
+<div class="page-copy{% if page.full-width %} wide{% endif %}">
+  {{ content }}
+  {% include profile-links.html %}
+</div>
