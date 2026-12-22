@@ -4,7 +4,13 @@ const key = document.body.dataset.route;
 
 // Preserve bookmarks to sections of the original long pages.
 function legacyAnchor() {
-  const fragment = location.hash;
+  let fragment = location.hash;
+  if (key === "projects") {
+    // The original Builds page numbered its two section headings.
+    if (fragment === "#section-1") fragment = "#technical-projects";
+    if (fragment === "#section-2") fragment = "#research-analysis";
+    if (fragment !== location.hash) history.replaceState(history.state, "", fragment);
+  }
   if (key === "home" && fragment === "#more") location.replace("/writing/#more");
   if (key === "about" && ["#contact", "#get-in-touch"].includes(fragment))
     location.replace("/contact/" + fragment);
