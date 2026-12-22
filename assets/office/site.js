@@ -431,13 +431,26 @@ function pencilTaps(pet, motion) {
   layer.hidden = true;
   pet.insertBefore(layer, steam);
 
-  // Keep the grip and pencil rigid. Stretch only the two flexible arm
-  // segments below them, tapering to zero before the head and laptop.
+  // Use the resting illustration's mask in native image coordinates.
+  // Only the inner arm reaches the pencil. The outer curl stays at the laptop.
+  const silhouette = new Path2D(pet.querySelector("#single-grip path").getAttribute("d"));
+  const grip = document.createElement("canvas");
+  grip.width = source.width;
+  grip.height = source.height;
+  function prepare() {
+    const g = grip.getContext("2d");
+    g.clip(silhouette, "evenodd");
+    g.drawImage(art, 0, 0);
+  }
+  if (art.naturalWidth) prepare();
+  else art.addEventListener("load", prepare, { once: true });
+
   function lift(amount) {
     const dy = Math.round(29 * amount);
-    ctx.clearRect(168, 48, 182, 210);
-    ctx.drawImage(art, 168, 48, 182, 148, 168, 48 - dy, 182, 148);
-    ctx.drawImage(art, 168, 196, 182, 62, 168, 196 - dy, 182, 62 + dy);
+    ctx.clearRect(195, 48, 155, 161);
+    ctx.clearRect(229, 209, 121, 49);
+    ctx.drawImage(grip, 195, 48, 155, 148, 195, 48 - dy, 155, 148);
+    ctx.drawImage(grip, 229, 196, 121, 62, 229, 196 - dy, 121, 62 + dy);
   }
 
   // Sample the orange skin and eyelids inside each lens, leaving the
@@ -466,7 +479,7 @@ function pencilTaps(pet, motion) {
       return;
     }
     ctx.clearRect(0, 0, source.width, source.height);
-    ctx.drawImage(art, 0, 0);
+    ctx.drawImage(grip, 0, 0);
     const height = tap(t) + 0.76 * tap(t - 680);
     if (height > 0) lift(height);
     const closed = ease((t - 1280) / 220) - ease((t - 1610) / 350);
