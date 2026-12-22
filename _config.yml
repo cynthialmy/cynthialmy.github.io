@@ -348,6 +348,8 @@ defaults:
 
 # Exclude these files from production site
 exclude:
+    - Appraisals
+    - beautiful-jekyll-theme.gemspec
     - CHANGELOG.md
     - CLAUDE.md
     - DESIGN.md
