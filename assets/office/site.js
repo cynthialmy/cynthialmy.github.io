@@ -416,6 +416,101 @@ function frogBook(pet, motion) {
   requestAnimationFrame(paint);
 }
 
+// Animate the pencil grip in the original 870 × 580 crayon drawing.
+function pencilTaps(pet, motion) {
+  const art = pet.querySelector(".office");
+  const steam = pet.querySelector(".steam");
+  const layer = document.createElement("canvas");
+  const source = document.createElement("canvas");
+  source.width = 870;
+  source.height = 580;
+  const output = layer.getContext("2d");
+  layer.style.cssText = "position:absolute;inset:0;width:100%;pointer-events:none";
+  const ctx = source.getContext("2d");
+  if (!ctx || !output) return;
+  layer.hidden = true;
+  pet.insertBefore(layer, steam);
+
+  // Keep the grip and pencil rigid. Stretch only the two flexible arm
+  // segments below them, tapering to zero before the head and laptop.
+  function lift(amount) {
+    const dy = Math.round(29 * amount);
+    ctx.clearRect(168, 48, 182, 210);
+    ctx.drawImage(art, 168, 48, 182, 148, 168, 48 - dy, 182, 148);
+    ctx.drawImage(art, 168, 196, 182, 62, 168, 196 - dy, 182, 62 + dy);
+  }
+
+  // Sample the orange skin and eyelids inside each lens, leaving the
+  // round rims and the original half-lidded gaze untouched at rest.
+  function blink(x, y, amount) {
+    const drop = Math.round(10 * amount);
+    ctx.drawImage(art, x, y - 10, 44, 10, x, y, 44, drop);
+    ctx.drawImage(art, x, y, 44, 6, x, y + drop, 44, 6);
+    const height = Math.round(14 * (1 - amount));
+    if (height) ctx.drawImage(art, x + 10, y + 6, 24, 14, x + 10, y + drop + 6, 24, height);
+    ctx.drawImage(art, x + 10, y - 6, 24, 6, x + 10, y + drop + 6 + height, 24, 14 - drop - height);
+  }
+
+  const ease = (t) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t)))) / 2;
+  const tap = (t) => ease(t / 340) - ease((t - 395) / 190);
+  let visible = false, frame, timer, start;
+  function rest() {
+    art.style.visibility = "";
+    layer.hidden = true;
+  }
+  function draw(now) {
+    const t = now - start;
+    if (t >= 2000) {
+      rest();
+      timer = setTimeout(play, 5400);
+      return;
+    }
+    ctx.clearRect(0, 0, source.width, source.height);
+    ctx.drawImage(art, 0, 0);
+    const height = tap(t) + 0.76 * tap(t - 680);
+    if (height > 0) lift(height);
+    const closed = ease((t - 1280) / 220) - ease((t - 1610) / 350);
+    if (closed > 0) {
+      blink(379, 183, closed);
+      blink(460, 185, closed);
+    }
+    // Match the half-resolution sampling of the resting WebP on small screens.
+    const scale = pet.clientWidth * devicePixelRatio < 435 ? 0.5 : 1;
+    if (layer.width !== source.width * scale) {
+      layer.width = source.width * scale;
+      layer.height = source.height * scale;
+    }
+    output.clearRect(0, 0, layer.width, layer.height);
+    output.drawImage(source, 0, 0, layer.width, layer.height);
+    layer.hidden = false;
+    art.style.visibility = "hidden";
+    frame = requestAnimationFrame(draw);
+  }
+  function play() {
+    if (!visible || document.hidden || motion.matches || !art.naturalWidth) return;
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    start = performance.now();
+    frame = requestAnimationFrame(draw);
+  }
+  function sync() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    rest();
+    const active = visible && !motion.matches && !document.hidden;
+    steam.style.animationPlayState = active ? "running" : "paused";
+    if (active) timer = setTimeout(play, 420);
+  }
+  pet.onclick = play;
+  art.addEventListener("load", sync);
+  motion.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.5;
+    sync();
+  }, {threshold: 0.5}).observe(pet);
+}
+
 function animate() {
   if (key === "archive") return;
   const pet = document.querySelector("#pet");
@@ -424,6 +519,7 @@ function animate() {
     journey();
     return;
   }
+  if (key === "projects") return pencilTaps(pet, motion);
   if (key === "writing") frogBook(pet, motion);
   let seen = false,
     visible = false,
