@@ -1263,7 +1263,7 @@ section[id="404"] p {
   padding-block: 2vw 3vw;
 }
 #bio figure {
-  justify-content: flex-start;
+  justify-content: center;
   margin-bottom: 1em;
 }
 #bio figure img {
@@ -1469,9 +1469,6 @@ section[id="404"] p.aside {
   }
   #bio figure {
     margin: 0.5em 0;
-  }
-  #bio figcaption {
-    font-size: 15px;
   }
 }
 #trail h2 {
